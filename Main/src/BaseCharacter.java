@@ -17,10 +17,27 @@ public abstract class BaseCharacter implements Character {
     protected Accessory belt;
     protected Accessory gauntlet;
 
+    /**
+     * Creates a character with the supplied base stats and empty equipment slots.
+     * @param hp starting and maximum base HP
+     * @param mana starting and maximum base Mana
+     * @param level starting level
+     * @param runSpeed movement speed
+     * effects: initializes character state
+     */
     public BaseCharacter(int hp, int mana, int level, double runSpeed) {
         this(hp, mana, level, runSpeed, 10.0);
     }
 
+    /**
+     * Creates a character with the supplied base stats, attack speed, and empty equipment slots.
+     * @param hp starting and maximum base HP
+     * @param mana starting and maximum base Mana
+     * @param level starting level
+     * @param runSpeed movement speed
+     * @param attackSpeed base attack speed
+     * effects: initializes character state
+     */
     public BaseCharacter(int hp, int mana, int level, double runSpeed, double attackSpeed) {
         this.hp = hp;
         this.maxHP = hp;
@@ -37,10 +54,12 @@ public abstract class BaseCharacter implements Character {
         this.gauntlet = null;
     }
 
+
     @Override
     public int getHP() {
         return hp;
     }
+
 
     @Override
     public int getMaxHP() {
@@ -62,10 +81,12 @@ public abstract class BaseCharacter implements Character {
         return result;
     }
 
+
     @Override
     public int getMana() {
         return mana;
     }
+
 
     @Override
     public int getMaxMana() {
@@ -91,15 +112,18 @@ public abstract class BaseCharacter implements Character {
         return result;
     }
 
+
     @Override
     public int getLevel() {
         return level;
     }
 
+
     @Override
     public double getRunSpeed() {
         return runSpeed;
     }
+
     @Override
     public double getAttackSpeed() {
         double result = baseAttackSpeed;
@@ -123,6 +147,7 @@ public abstract class BaseCharacter implements Character {
         return Math.max(0.0, result);
     }
 
+
     @Override
     public void attack(Character target) {
         int damage = 5;
@@ -133,6 +158,7 @@ public abstract class BaseCharacter implements Character {
 
         target.takeDamage(damage);
     }
+
 
     @Override
     public void takeDamage(int damage) {
@@ -168,25 +194,30 @@ public abstract class BaseCharacter implements Character {
         }
     }
 
+
     @Override
     public void equipWeapon(Weapon weapon) {
         this.weapon = weapon;
     }
+
 
     @Override
     public void unequipWeapon() {
         weapon = null;
     }
 
+
     @Override
     public void equipShield(Shield shield) {
         this.shield = shield;
     }
 
+
     @Override
     public void unequipShield() {
         shield = null;
     }
+
 
     @Override
     public void equipAccessory(Accessory accessory) {
@@ -214,6 +245,7 @@ public abstract class BaseCharacter implements Character {
         }
     }
 
+
     @Override
     public void unequipAccessory(Accessory.AccessoryType type) {
         if (type == null) {
@@ -238,6 +270,7 @@ public abstract class BaseCharacter implements Character {
                 break;
         }
     }
+
     @Override
     public String getInfo() {
         String weaponName = "ไม่มี";
@@ -277,6 +310,10 @@ public abstract class BaseCharacter implements Character {
         return accessory.getName();
     }
 
+    /**
+     * Returns the total Magic Damage bonus from equipped accessories.
+     * @return total accessory Magic Damage bonus
+     */
     protected int getBonusMagicDamage() {
         int result = 0;
 

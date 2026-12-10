@@ -6,6 +6,16 @@ public class Belt implements Accessory {
     private int bonusMana;
     private int bonusHP;
 
+    /**
+     * Creates a Belt with the supplied values.
+     * @param name item name
+     * @param bonusAttackSpeed attack-speed bonus
+     * @param bonusDefense Defense bonus
+     * @param bonusMagicDamage Magic Damage bonus
+     * @param bonusMana maximum Mana bonus
+     * @param bonusHP maximum HP bonus
+     * effects: initializes this item
+     */
     public Belt(
             String name,
             int bonusAttackSpeed,
@@ -21,35 +31,42 @@ public class Belt implements Accessory {
         this.bonusHP = bonusHP;
     }
 
+
     @Override
     public String getName() {
         return name;
     }
+
 
     @Override
     public AccessoryType getType() {
         return AccessoryType.BELT;
     }
 
+
     @Override
     public int getBonusAttackSpeed() {
         return bonusAttackSpeed;
     }
+
 
     @Override
     public int getBonusDefense() {
         return bonusDefense;
     }
 
+
     @Override
     public int getBonusMagicDamage() {
         return bonusMagicDamage;
     }
 
+
     @Override
     public int getBonusMana() {
         return bonusMana;
     }
+
 
     @Override
     public int getBonusHP() {
